@@ -28,6 +28,14 @@ export const newTaskAction = async (formData) => {
     
     const newTask = Object.fromEntries(formData.entries());
 
+    if(!newTask.title){
+        return {success: false, error: 'Title is required'}
+    }
+
+    if(newTask.title.trim().length < 5){
+        return {success: false, error: 'Title must be at least 5 characters or longer'}
+    }
+
     console.log('Adding a task with name:', newTask);
 
     const res = await postTask(newTask);
